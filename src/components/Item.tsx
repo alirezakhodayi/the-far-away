@@ -1,17 +1,25 @@
-import type { IItem } from "../types/list-interface";
+import type { IItem } from "../types/item-interface";
 
 interface IProps {
   item: IItem;
+  onToggleItem: (id: number) => void;
+  onDeleteItem: (id: number) => void;
 }
 
-function Item({ item }: IProps) {
+function Item({ item, onToggleItem, onDeleteItem }: IProps) {
   return (
     <li>
+      <input
+        type="checkbox"
+        checked={item.packed}
+        onChange={() => onToggleItem(item.id)}
+      />
       <span style={item.packed ? { textDecoration: "line-through" } : {}}>
         {item.quantity} {item.description}
       </span>
-      <button>❌</button>
+      <button onClick={() => onDeleteItem(item.id)}>❌</button>
     </li>
   );
 }
+
 export { Item };

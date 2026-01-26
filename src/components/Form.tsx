@@ -1,6 +1,10 @@
 import { useState } from "react";
+import type { IItem } from "../types/item-interface";
 
-function Form() {
+interface IProps {
+  onAddItem: (i: IItem) => void;
+}
+function Form({ onAddItem }: IProps) {
   const [quantity, setQuantity] = useState(1);
   const [description, setDescription] = useState("");
 
@@ -16,8 +20,15 @@ function Form() {
 
     if (!description) return;
 
-    const newItem = { description, quantity, packed: false, id: Date.now() };
-    console.log(newItem);
+    const newItem: IItem = {
+      id: Date.now(),
+      description,
+      quantity,
+      packed: false,
+    };
+
+    onAddItem(newItem);
+
     setDescription("");
     setQuantity(1);
   }
