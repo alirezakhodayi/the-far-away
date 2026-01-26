@@ -64,6 +64,11 @@ input {
   font-size: 1.8rem;
   cursor: pointer;
 }
+button:disabled {
+  background-color: azure;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 
 .add-form button {
   text-transform: uppercase;
